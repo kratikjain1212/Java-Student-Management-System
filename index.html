@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Management System</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #18263b;
+}
+
+header {
+    background: #162c4c;
+    color: white;
+    padding: 24px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: -.4px;
+}
+
+.tag {
+    font-size: 12px;
+    border: 1px solid #6680a4;
+    border-radius: 20px;
+    padding: 7px 12px;
+    color: #e5edfa;
+    white-space: nowrap;
+}
+
+main {
+    max-width: 1150px;
+    margin: 38px auto;
+    padding: 0 24px;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 0 0 8px;
+    letter-spacing: -.8px;
+}
+
+.subtitle {
+    color: #66758b;
+    margin: 0 0 26px;
+    line-height: 1.5;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e0e7f0;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 18px #223c6010;
+}
+
+.stat-label {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: #193a68;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+h2 {
+    font-size: 19px;
+    margin: 0 0 18px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 0 0 7px;
+}
+
+input {
+    width: 100%;
+    border: 1px solid #d1dbe8;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    padding: 11px 12px;
+    background: white;
+    color: #18263b;
+}
+
+input:focus {
+    outline: 2px solid #91b6ef;
+    outline-offset: 1px;
+}
+
+input[readonly] {
+    background: #f1f5f9;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+button, .edit, .clear {
+    font: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    padding: 10px 13px;
+    border: 0;
+    border-radius: 7px;
+    display: inline-block;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.primary {
+    background: #245fc2;
+    color: white;
+}
+
+.primary:hover {
+    background: #194b9f;
+}
+
+.full {
+    width: 100%;
+}
+
+.clear {
+    color: #465b78;
+    background: #edf2f8;
+}
+
+.search {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.search input {
+    min-width: 0;
+}
+
+.scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+}
+
+th {
+    background: #f1f5fa;
+    color: #53657e;
+    font-size: 12px;
+    padding: 12px 10px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #e9eef5;
+}
+
+.grade {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.pass {
+    color: #14704c;
+    background: #e0f5ea;
+}
+
+.fail {
+    color: #b42336;
+    background: #fce8eb;
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.actions form {
+    margin: 0;
+}
+
+.edit {
+    background: #e8efff;
+    color: #245fc2;
+}
+
+.delete {
+    background: #fff0f0;
+    color: #b42336;
+}
+
+.edit:hover, .delete:hover, .clear:hover {
+    filter: brightness(.95);
+}
+
+.empty {
+    text-align: center;
+    padding: 42px 12px;
+    color: #66758b;
+    line-height: 1.5;
+}
+
+.notice {
+    background: #e4f5eb;
+    color: #176741;
+    border: 1px solid #b9e2c9;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+.error {
+    background: #fff0f0;
+    color: #a92435;
+    border-color: #f4c8cd;
+}
+
+.form-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.hint {
+    font-size: 12px;
+    color: #738198;
+    line-height: 1.6;
+    margin: 16px 0 0;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    color: #738198;
+    padding: 8px 20px 30px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 760px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        margin-top: 24px;
+        padding: 0 16px;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stats .card {
+        padding: 14px 10px;
+    }
+
+    .stat-value {
+        font-size: 25px;
+    }
+
+    header {
+        padding: 18px 16px;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="brand">Student Management System</div>
+    <span class="tag">Core Java</span>
+</header>
+
+<main>
+
+    <h1>Student Dashboard</h1>
+
+    <p class="subtitle">
+        Manage student information, marks and grades from one place.
+    </p>
+
+    {{NOTICE}}
+
+    <!-- Dashboard Statistics -->
+
+    <section class="stats" aria-label="Student statistics">
+
+        <div class="card">
+            <div class="stat-label">Total Students</div>
+            <div class="stat-value">{{COUNT}}</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-label">Average Marks</div>
+            <div class="stat-value">{{AVERAGE}}</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-label">Students Passed</div>
+            <div class="stat-value">{{PASSED}}</div>
+        </div>
+
+    </section>
+
+    <div class="layout">
+
+        <!-- Student Form -->
+
+        <section class="card">
+
+            <h2>{{FORM_TITLE}}</h2>
+
+            <form method="post" action="{{FORM_ACTION}}">
+
+                <div class="field">
+
+                    <label for="id">Student ID</label>
+
+                    <input
+                        id="id"
+                        name="id"
+                        type="number"
+                        min="1"
+                        step="1"
+                        value="{{ID}}"
+                        {{READONLY}}
+                        placeholder="e.g. 101"
+                        required
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label for="name">Full Name</label>
+
+                    <input
+                        id="name"
+                        name="name"
+                        type="text"
+                        value="{{NAME}}"
+                        placeholder="Enter student name"
+                        required
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label for="marks">Marks (0-100)</label>
+
+                    <input
+                        id="marks"
+                        name="marks"
+                        type="number"
+                        min="0"
+                        max="100"
+                        step="any"
+                        value="{{MARKS}}"
+                        placeholder="e.g. 85"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button class="primary full" type="submit">
+                        {{BUTTON}}
+                    </button>
+
+                    {{CANCEL}}
+
+                </div>
+
+            </form>
+
+            <p class="hint">
+                Grades are calculated automatically from marks.
+                Records are stored in memory during the current session.
+            </p>
+
+        </section>
+
+        <!-- Student Records -->
+
+        <section class="card">
+
+            <h2>Student Records</h2>
+
+            <form class="search" method="get" action="/" role="search">
+
+                <input
+                    name="q"
+                    aria-label="Search by ID or name"
+                    value="{{QUERY}}"
+                    placeholder="Search by ID or name"
+                >
+
+                <button class="primary" type="submit">
+                    Search
+                </button>
+
+                <a class="clear" href="/">Clear</a>
+
+            </form>
+
+            <div class="scroll">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Marks</th>
+                            <th>Grade</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {{ROWS}}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+    Student Management System | Java and HTML/CSS
+</footer>
+
+</body>
+</html>
