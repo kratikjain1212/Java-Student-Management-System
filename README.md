@@ -85,3 +85,7 @@ The application does not require an external database.
 ## Developer
 
 Kratik Jain
+
+## Live Demo
+
+[Click here to view the live project](https://java-student-management-system.onrender.com)
